@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI Tools | Skint But Sorted</title>
+  <meta name="description" content="ChatGPT, Claude, Gemini, Copilot, Qwen, Grok — the best free AI tools in 2026. What they're good for, what's free, what's cheap. Use AI to save money, find jobs, write letters, sort benefits.">
+  <meta property="og:title" content="Free AI Tools Guide | Skint But Sorted">
+  <meta property="og:description" content="ChatGPT, Claude, Gemini, Copilot, Qwen and more — all free or cheap. Use AI to write complaint letters, find benefits, sort your CV, and save money.">
+  <meta property="og:image" content="https://smallville1979.github.io/free-ai-tools/og-image.png">
+  <meta property="og:url" content="https://smallville1979.github.io/free-ai-tools/">
+  <script src="https://smallville1979.github.io/kit/kit.js?v=3" defer></script>
+  <style>
+    :root {
+      --primary: #e94560;
+      --nav: #1a1a2e;
+      --dropdown: #16213e;
+      --btn: #0f3460;
+      --gold: #f5c518;
+      --green: #2ecc71;
+      --purple: #9b59b6;
+      --blue: #3498db;
+      --text: #eaeaea;
+      --muted: #aaa;
+      --card-bg: #16213e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--nav);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    .hero {
+      background: linear-gradient(150deg, #080814 0%, #1a1a2e 55%, #100a1a 100%);
+      padding: 60px 20px 50px;
+      text-align: center;
+      border-bottom: 3px solid var(--purple);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '🤖';
+      position: absolute;
+      font-size: 260px;
+      opacity: 0.04;
+      top: -20px;
+      right: -20px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--purple);
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: white;
+      font-weight: 900;
+    }
+
+    .hero h1 span { color: #bb88ee; }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-pill {
+      background: rgba(155,89,182,0.1);
+      border: 1px solid rgba(155,89,182,0.3);
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: 13px;
+      color: #bb88ee;
+      font-weight: bold;
+    }
+
+    .read-time {
+      text-align: center;
+      padding: 12px 20px;
+      background: #0d0d1a;
+      font-size: 13px;
+      color: var(--muted);
+      border-bottom: 1px solid #222;
+    }
+    .read-time strong { color: var(--primary); }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 40px 0 10px; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9b59b6;
+      margin-bottom: 8px;
+    }
+
+    h2 { font-size: 1.6rem; color: white; margin-bottom: 16px; line-height: 1.3; font-weight: 800; }
+    h3 { font-size: 1.05rem; color: white; margin-bottom: 8px; font-weight: bold; }
+    p { color: #ccc; margin-bottom: 14px; font-size: 16px; }
+    .divider { border: none; border-top: 1px solid #2a2a4a; margin: 10px 0 30px; }
+
+    /* AI tool cards */
+    .ai-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      border: 1px solid #2a2a4a;
+      margin-bottom: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .ai-card:hover { border-color: #9b59b6; }
+
+    .ai-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid #2a2a4a;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ai-left { display: flex; align-items: center; gap: 14px; }
+    .ai-logo { font-size: 28px; }
+
+    .ai-name { font-size: 1.1rem; font-weight: bold; color: white; }
+    .ai-maker { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .price-stack { text-align: right; flex-shrink: 0; }
+
+    .price-free {
+      font-size: 13px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(46,204,113,0.12);
+      color: var(--green);
+      border: 1px solid rgba(46,204,113,0.3);
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .price-paid {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .ai-body { padding: 18px 22px; }
+    .ai-body p { font-size: 15px; color: #bbb; margin-bottom: 10px; }
+
+    .best-for {
+      background: #0d0d1a;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .best-for-label {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #9b59b6;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .best-for-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .use-tag {
+      font-size: 13px;
+      background: rgba(155,89,182,0.12);
+      color: #cc99ff;
+      border: 1px solid rgba(155,89,182,0.25);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .ai-link {
+      display: inline-block;
+      font-size: 13px;
+      color: #bb88ee;
+      text-decoration: none;
+      background: rgba(155,89,182,0.08);
+      border: 1px solid rgba(155,89,182,0.2);
+      padding: 7px 16px;
+      border-radius: 4px;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .ai-link:hover { background: rgba(155,89,182,0.18); }
+
+    .tip-line {
+      font-size: 14px;
+      color: var(--gold);
+      padding-top: 10px;
+      border-top: 1px solid #2a2a4a;
+      margin-top: 10px;
+    }
+
+    /* Use cases */
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .usecase-card {
+      background: var(--card-bg);
+      border: 1px solid #2a2a4a;
+      border-radius: 8px;
+      padding: 18px;
+      transition: border-color 0.2s;
+    }
+    .usecase-card:hover { border-color: #9b59b6; }
+
+    .usecase-icon { font-size: 26px; margin-bottom: 8px; }
+    .usecase-title { font-size: 15px; font-weight: bold; color: white; margin-bottom: 6px; }
+    .usecase-desc { font-size: 13px; color: #888; margin: 0; line-height: 1.5; }
+
+    /* Prompt box */
+    .prompt-box {
+      background: #0d0d1a;
+      border: 1px solid rgba(155,89,182,0.3);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 14px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      color: #aed6f1;
+      line-height: 1.8;
+    }
+
+    .prompt-label {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9b59b6;
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* Gold box */
+    .gold-box {
+      background: rgba(245,197,24,0.05);
+      border: 1px solid rgba(245,197,24,0.25);
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin: 24px 0;
+    }
+    .gold-box .g-title {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .gold-box p { color: #ccc; margin: 0; font-size: 15px; }
+
+    /* Purple box */
+    .purple-box {
+      background: rgba(155,89,182,0.07);
+      border: 2px solid rgba(155,89,182,0.25);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+    .purple-box .p-title {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bb88ee;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .purple-box p { color: var(--text); margin: 0; font-size: 16px; }
+
+    /* Quick compare table */
+    .compare-wrap {
+      overflow-x: auto;
+      margin: 20px 0;
+      border-radius: 8px;
+      border: 1px solid #2a2a4a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 500px;
+    }
+
+    thead th {
+      background: #0d0d1a;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #9b59b6;
+      border-bottom: 1px solid #2a2a4a;
+    }
+
+    tbody tr { border-bottom: 1px solid #2a2a4a; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(155,89,182,0.04); }
+
+    tbody td {
+      padding: 11px 16px;
+      color: #ccc;
+      vertical-align: middle;
+    }
+
+    tbody td:first-child { color: white; font-weight: bold; }
+    .td-free { color: var(--green); font-weight: bold; }
+    .td-paid { color: var(--muted); }
+    .td-best { color: #cc99ff; }
+
+    .cta-btn {
+      display: block;
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 16px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      margin: 12px 0;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .cta-btn:hover { background: #c73452; transform: translateY(-1px); }
+
+    .share-nudge {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #2a2a4a;
+      margin-top: 40px;
+    }
+    .share-nudge p { font-size: 16px; color: var(--muted); margin-bottom: 16px; }
+    .share-nudge strong { color: white; }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #555;
+      font-size: 13px;
+      border-top: 1px solid #1a1a1a;
+    }
+    footer a { color: #666; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Free Brainpower</div>
+  <h1>Free AI Tools.<br><span>Use Them.</span></h1>
+  <p class="hero-sub">ChatGPT, Claude, Gemini, Copilot, Qwen, Grok and more — most are free, all are powerful. Use them to write letters, sort benefits, find jobs, save money. This is the best free tool most people ignore.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">🆓 Most are free</span>
+    <span class="hero-pill">📝 Write complaint letters</span>
+    <span class="hero-pill">💼 Sort your CV</span>
+    <span class="hero-pill">💷 Find benefits</span>
+    <span class="hero-pill">🧠 Free advice 24/7</span>
+  </div>
+</div>
+
+<div class="read-time">
+  ⏱️ <strong>This site takes 1 hour to fully read</strong> — click every link, view every page.
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-label">The Big Picture</div>
+    <h2>Free AI is the biggest equaliser since Google</h2>
+
+    <div class="purple-box">
+      <div class="p-title">This matters</div>
+      <p>Rich people pay solicitors £300/hour to write letters. You can do it free with AI in 3 minutes. Businesses pay consultants to research grants. You can do it free. Students pay for tutors. You can ask AI instead. This is not a gimmick — it's a genuine equaliser, and most broke people aren't using it yet. Start today.</p>
+    </div>
+
+    <p>This entire Skint But Sorted network was built using AI — Claude did most of the heavy lifting. Tom had the ideas, the experience, the knowledge. AI turned it into 37 websites. You can do the same with your problems.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">Quick Compare</div>
+    <h2>What's free, what costs, what's best for what</h2>
+
+    <div class="compare-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Free Tier</th>
+            <th>Paid</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ChatGPT</td>
+            <td class="td-free">✓ Free (GPT-4o mini)</td>
+            <td class="td-paid">$20/mo (Plus)</td>
+            <td class="td-best">General use, writing, research</td>
+          </tr>
+          <tr>
+            <td>Claude</td>
+            <td class="td-free">✓ Free (Sonnet)</td>
+            <td class="td-paid">$20/mo (Pro)</td>
+            <td class="td-best">Long docs, letters, analysis</td>
+          </tr>
+          <tr>
+            <td>Gemini</td>
+            <td class="td-free">✓ Free</td>
+            <td class="td-paid">£19/mo (Advanced)</td>
+            <td class="td-best">Google integration, search</td>
+          </tr>
+          <tr>
+            <td>Microsoft Copilot</td>
+            <td class="td-free">✓ Free (GPT-4o)</td>
+            <td class="td-paid">£19/mo (Pro)</td>
+            <td class="td-best">Office docs, Windows built-in</td>
+          </tr>
+          <tr>
+            <td>Qwen (Alibaba)</td>
+            <td class="td-free">✓ Free</td>
+            <td class="td-paid">Very cheap API</td>
+            <td class="td-best">Fast, multilingual, strong reasoning</td>
+          </tr>
+          <tr>
+            <td>Grok (xAI)</td>
+            <td class="td-free">✓ Free (on X/Twitter)</td>
+            <td class="td-paid">X Premium</td>
+            <td class="td-best">Real-time news, web search</td>
+          </tr>
+          <tr>
+            <td>Perplexity</td>
+            <td class="td-free">✓ Free</td>
+            <td class="td-paid">$20/mo (Pro)</td>
+            <td class="td-best">Research with sources cited</td>
+          </tr>
+          <tr>
+            <td>Meta AI</td>
+            <td class="td-free">✓ Free</td>
+            <td class="td-paid">Free only</td>
+            <td class="td-best">Built into WhatsApp/Instagram</td>
+          </tr>
+          <tr>
+            <td>DeepSeek</td>
+            <td class="td-free">✓ Free</td>
+            <td class="td-paid">Tiny API cost</td>
+            <td class="td-best">Coding, reasoning, fast</td>
+          </tr>
+          <tr>
+            <td>Mistral (Le Chat)</td>
+            <td class="td-free">✓ Free</td>
+            <td class="td-paid">€14/mo (Pro)</td>
+            <td class="td-best">European, private, fast</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gold-box">
+      <div class="g-title">The Free Stack That Covers Everything</div>
+      <p>ChatGPT free + Claude free + Copilot free = more AI power than any business had 5 years ago. All free. All available right now. No credit card needed for the free tiers.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">The Tools</div>
+    <h2>Each one explained — what it actually does</h2>
+
+    <!-- ChatGPT -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-left">
+          <div class="ai-logo">🟢</div>
+          <div>
+            <div class="ai-name">ChatGPT</div>
+            <div class="ai-maker">OpenAI — the one everyone knows</div>
+          </div>
+        </div>
+        <div class="price-stack">
+          <span class="price-free">Free</span>
+          <span class="price-paid">Plus: $20/month</span>
+        </div>
+      </div>
+      <div class="ai-body">
+        <p>The one that started it all. Free tier uses GPT-4o mini — still very capable. Paid tier gets you GPT-4o, image generation (DALL-E), and higher limits. For most everyday tasks the free tier is enough.</p>
+        <div class="best-for">
+          <div class="best-for-label">Best for</div>
+          <div class="best-for-tags">
+            <span class="use-tag">Writing letters</span>
+            <span class="use-tag">CV help</span>
+            <span class="use-tag">Explaining things</span>
+            <span class="use-tag">Research</span>
+            <span class="use-tag">Recipes from what you have</span>
+          </div>
+        </div>
+        <a href="https://chat.openai.com" target="_blank" rel="noopener" class="ai-link">chat.openai.com →</a>
+        <div class="tip-line">💡 Ask it: "What benefits might I be entitled to if I'm on UC with 2 kids and a disability?" — it'll give you a solid starting list to research further.</div>
+      </div>
+    </div>
+
+    <!-- Claude -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-left">
+          <div class="ai-logo">🟠</div>
+          <div>
+            <div class="ai-name">Claude</div>
+            <div class="ai-maker">Anthropic — the one that built this site</div>
+          </div>
+        </div>
+        <div class="price-stack">
+          <span class="price-free">Free</span>
+          <span class="price-paid">Pro: $20/month</span>
+        </div>
+      </div>
+      <div class="ai-body">
+        <p>Claude is particularly strong at reading and writing long documents, nuanced letters, and detailed analysis. It's what Tom uses to build the Skint But Sorted network. Free tier is genuinely useful — you hit limits faster than paid but it handles most tasks.</p>
+        <div class="best-for">
+          <div class="best-for-label">Best for</div>
+          <div class="best-for-tags">
+            <span class="use-tag">Complaint letters</span>
+            <span class="use-tag">Long documents</span>
+            <span class="use-tag">Careful analysis</span>
+            <span class="use-tag">Building websites</span>
+            <span class="use-tag">Honest advice</span>
+          </div>
+        </div>
+        <a href="https://claude.ai" target="_blank" rel="noopener" class="ai-link">claude.ai →</a>
+        <div class="tip-line">💡 Paste in a benefits rejection letter and ask "What are my grounds for appeal?" — Claude will pull it apart and give you a proper response strategy.</div>
+      </div>
+    </div>
+
+    <!-- Gemini -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-left">
+          <div class="ai-logo">🔵</div>
+          <div>
+            <div class="ai-name">Gemini</div>
+            <div class="ai-maker">Google — plugged into everything</div>
+          </div>
+        </div>
+        <div class="price-stack">
+          <span class="price-free">Free</span>
+          <span class="price-paid">Advanced: £19/month</span>
+        </div>
+      </div>
+      <div class="ai-body">
+        <p>Google's AI. Free tier uses Gemini 1.5 Flash — fast and capable. If you use Google Docs, Gmail, or Google Search heavily, Gemini integrates directly. Great for quick searches with AI context and summarising web pages.</p>
+        <div class="best-for">
+          <div class="best-for-label">Best for</div>
+          <div class="best-for-tags">
+            <span class="use-tag">Google Docs integration</span>
+            <span class="use-tag">Search + AI combined</span>
+            <span class="use-tag">Summarising articles</span>
+            <span class="use-tag">Gmail drafting</span>
+          </div>
+        </div>
+        <a href="https://gemini.google.com" target="_blank" rel="noopener" class="ai-link">gemini.google.com →</a>
+      </div>
+    </div>
+
+    <!-- Copilot -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-left">
+          <div class="ai-logo">🪟</div>
+          <div>
+            <div class="ai-name">Microsoft Copilot</div>
+            <div class="ai-maker">Microsoft — free GPT-4o, built into Windows</div>
+          </div>
+        </div>
+        <div class="price-stack">
+          <span class="price-free">Free</span>
+          <span class="price-paid">Pro: £19/month</span>
+        </div>
+      </div>
+      <div class="ai-body">
+        <p>Microsoft gives you GPT-4o for free through Copilot — the same model ChatGPT charges $20/month for. If you're on Windows 11 it's built right in. Also at copilot.microsoft.com for free. Brilliant for anyone who doesn't want to sign up to yet another service — it's already on your computer.</p>
+        <div class="best-for">
+          <div class="best-for-label">Best for</div>
+          <div class="best-for-tags">
+            <span class="use-tag">Windows users</span>
+            <span class="use-tag">Word documents</span>
+            <span class="use-tag">Excel help</span>
+            <span class="use-tag">Free GPT-4o access</span>
+          </div>
+        </div>
+        <a href="https://copilot.microsoft.com" target="_blank" rel="noopener" class="ai-link">copilot.microsoft.com →</a>
+        <div class="tip-line">💡 Free GPT-4o. No subscription. Just go to the website. This is the best kept free AI secret right now.</div>
+      </div>
+    </div>
+
+    <!-- Qwen -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-left">
+          <div class="ai-logo">🟣</div>
+          <div>
+            <div class="ai-name">Qwen (Alibaba)</div>
+            <div class="ai-maker">Alibaba — fast, free, surprisingly powerful</div>
+          </div>
+        </div>
+        <div class="price-stack">
+          <span class="price-free">Free</span>
+          <span class="price-paid">API: tiny cost</span>
+        </div>
+      </div>
+      <div class="ai-body">
+        <p>Qwen 3 (latest version) is genuinely impressive and completely free. Strong at reasoning, maths, and multilingual tasks. Less well known in the UK but worth having on your list — especially Qwen's thinking mode for complex problems. Fast, capable, no cost.</p>
+        <div class="best-for">
+          <div class="best-for-label">Best for</div>
+          <div class="best-for-tags">
+            <span class="use-tag">Complex reasoning</span>
+            <span class="use-tag">Maths help</span>
+            <span class="use-tag">Multilingual</span>
+            <span class="use-tag">Fast responses</span>
+            <span class="use-tag">Free alternative</span>
+          </div>
+        </div>
+        <a href="https://chat.qwen.ai" target="_blank" rel="noopener" class="ai-link">chat.qwen.ai →</a>
+        <div class="tip-line">💡 Qwen 3 has a "thinking" mode that reasons through complex problems step by step. Great for working out budgets, benefits calculations, or anything that needs careful logic.</div>
+      </div>
+    </div>
+
+    <!-- Grok -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-left">
+          <div class="ai-logo">⚡</div>
+          <div>
+            <div class="ai-name">Grok</div>
+            <div class="ai-maker">xAI (Elon Musk) — real-time web access</div>
+          </div>
+        </div>
+        <div class="price-stack">
+          <span class="price-free">Free on X</span>
+          <span class="price-paid">X Premium for more</span>
+        </div>
+      </div>
+      <div class="ai-body">
+        <p>Grok is built into X (Twitter) and has real-time internet access — it can search the web as it answers. Good for current news, recent benefit changes, live information. Free if you have an X account.</p>
+        <div class="best-for">
+          <div class="best-for-label">Best for</div>
+          <div class="best-for-tags">
+            <span class="use-tag">Current news</span>
+            <span class="use-tag">Real-time info</span>
+            <span class="use-tag">Recent policy changes</span>
+          </div>
+        </div>
+        <a href="https://x.com/i/grok" target="_blank" rel="noopener" class="ai-link">x.com/i/grok →</a>
+      </div>
+    </div>
+
+    <!-- Perplexity -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-left">
+          <div class="ai-logo">🔍</div>
+          <div>
+            <div class="ai-name">Perplexity</div>
+            <div class="ai-maker">Perplexity AI — AI search with sources</div>
+          </div>
+        </div>
+        <div class="price-stack">
+          <span class="price-free">Free</span>
+          <span class="price-paid">Pro: $20/month</span>
+        </div>
+      </div>
+      <div class="ai-body">
+        <p>Perplexity is like Google but with AI answers that cite their sources. Ask a question, get an answer with links to where the information came from. Brilliant for researching benefits, grants, schemes — you can verify every claim it makes.</p>
+        <div class="best-for">
+          <div class="best-for-label">Best for</div>
+          <div class="best-for-tags">
+            <span class="use-tag">Research with sources</span>
+            <span class="use-tag">Benefits research</span>
+            <span class="use-tag">Fact checking</span>
+            <span class="use-tag">Grant finding</span>
+          </div>
+        </div>
+        <a href="https://www.perplexity.ai" target="_blank" rel="noopener" class="ai-link">perplexity.ai →</a>
+        <div class="tip-line">💡 Ask "What grants are available for low income households in the UK in 2026?" — it'll search and cite GOV.UK, charity sites, and current schemes.</div>
+      </div>
+    </div>
+
+    <!-- Meta AI -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-left">
+          <div class="ai-logo">📘</div>
+          <div>
+            <div class="ai-name">Meta AI</div>
+            <div class="ai-maker">Meta — built into WhatsApp & Instagram</div>
+          </div>
+        </div>
+        <div class="price-stack">
+          <span class="price-free">100% Free</span>
+          <span class="price-paid">No paid tier</span>
+        </div>
+      </div>
+      <div class="ai-body">
+        <p>Meta AI is built directly into WhatsApp, Instagram, and Facebook — just type @ in any chat and it appears. No signup, no new app, completely free. Not the most powerful but it's always there when you need a quick answer and you're already on your phone.</p>
+        <div class="best-for">
+          <div class="best-for-label">Best for</div>
+          <div class="best-for-tags">
+            <span class="use-tag">Quick questions</span>
+            <span class="use-tag">Already on WhatsApp</span>
+            <span class="use-tag">No signup needed</span>
+          </div>
+        </div>
+        <div class="tip-line">💡 In WhatsApp, just type "@Meta AI" in any chat. Ask it anything. It's already on your phone and costs nothing.</div>
+      </div>
+    </div>
+
+    <!-- DeepSeek -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-left">
+          <div class="ai-logo">🌊</div>
+          <div>
+            <div class="ai-name">DeepSeek</div>
+            <div class="ai-maker">DeepSeek — shook the AI world in 2025</div>
+          </div>
+        </div>
+        <div class="price-stack">
+          <span class="price-free">Free</span>
+          <span class="price-paid">API: tiny cost</span>
+        </div>
+      </div>
+      <div class="ai-body">
+        <p>DeepSeek R1 caused a global stir when it matched GPT-4 performance at a fraction of the cost. The free version is excellent for reasoning, coding, and step-by-step problem solving. Chinese-made — some privacy considerations but for general use it's impressive and completely free.</p>
+        <div class="best-for">
+          <div class="best-for-label">Best for</div>
+          <div class="best-for-tags">
+            <span class="use-tag">Step-by-step reasoning</span>
+            <span class="use-tag">Maths and logic</span>
+            <span class="use-tag">Coding</span>
+            <span class="use-tag">Free power user option</span>
+          </div>
+        </div>
+        <a href="https://chat.deepseek.com" target="_blank" rel="noopener" class="ai-link">chat.deepseek.com →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">What To Use It For</div>
+    <h2>Real ways AI saves you money and stress</h2>
+
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <div class="usecase-icon">📢</div>
+        <div class="usecase-title">Complaint Letters</div>
+        <div class="usecase-desc">Paste the problem. Ask for a formal complaint letter. It writes better than most solicitors and takes 2 minutes.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">💷</div>
+        <div class="usecase-title">Benefits Check</div>
+        <div class="usecase-desc">Describe your situation. Ask what benefits you might qualify for. Good starting point before using official calculators.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">📄</div>
+        <div class="usecase-title">CV Writing</div>
+        <div class="usecase-desc">Paste your work history. Ask for a professional CV. Free, instant, and better than most paid CV services.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">🏦</div>
+        <div class="usecase-title">Appeal Letters</div>
+        <div class="usecase-desc">Benefits refused? Universal Credit decision wrong? Paste the letter and ask AI to help you write your appeal.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">💼</div>
+        <div class="usecase-title">Job Applications</div>
+        <div class="usecase-desc">Paste the job description + your experience. Ask for a cover letter. Tailored, professional, free.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">🏠</div>
+        <div class="usecase-title">Landlord Letters</div>
+        <div class="usecase-desc">Deposit dispute, repairs needed, eviction notice — AI writes the formal letter you need in minutes.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">📊</div>
+        <div class="usecase-title">Budget Planning</div>
+        <div class="usecase-desc">List your income and outgoings. Ask AI to find where you're overspending and what to cut first.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">🍳</div>
+        <div class="usecase-title">Cheap Meal Ideas</div>
+        <div class="usecase-desc">"I have pasta, an onion, a tin of tomatoes and £2 — what can I make?" Works every time.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">🎓</div>
+        <div class="usecase-title">Free Tutoring</div>
+        <div class="usecase-desc">Kids struggling at school? Adults doing courses? AI explains anything at any level. Free private tutor, 24/7.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">Copy These Prompts</div>
+    <h2>Paste these into any AI right now</h2>
+
+    <div class="prompt-box">
+      <span class="prompt-label">Benefits Check</span>
+      I am [age], living in the UK, [employed/unemployed/self-employed]. I have [number] children aged [ages]. I have [any health conditions]. My monthly income is approximately £[amount]. What UK benefits and grants might I be entitled to that I should check?
+    </div>
+
+    <div class="prompt-box">
+      <span class="prompt-label">Complaint Letter</span>
+      Write a formal complaint letter to [company name]. The problem is: [describe what happened, when it started, what you've tried]. I want [specific outcome — refund/fix/compensation of £X]. Make it firm, professional, and reference my rights as a consumer.
+    </div>
+
+    <div class="prompt-box">
+      <span class="prompt-label">Benefits Appeal</span>
+      I have been refused [benefit name]. The reason given was: [paste reason from their letter]. I disagree because [your reason]. Help me write a formal appeal letter that addresses their reasons and makes the strongest possible case.
+    </div>
+
+    <div class="prompt-box">
+      <span class="prompt-label">CV From Scratch</span>
+      Help me write a professional CV. My work history is: [list jobs, dates, what you did]. My skills include: [list]. I am applying for [type of role]. Make it clear, professional, and highlight relevant experience.
+    </div>
+
+    <div class="gold-box">
+      <div class="g-title">The More Detail You Give — The Better The Answer</div>
+      <p>AI isn't magic — it works with what you give it. The more specific your situation, the more useful the response. Don't just say "I need help with benefits" — describe your age, income, family, health, location. That's what unlocks the real value.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">Build Your Own</div>
+    <h2>You can do what Tom did</h2>
+
+    <div class="purple-box">
+      <div class="p-title">This site was built with AI</div>
+      <p>Tom had the knowledge — years of experience being broke, sorting benefits, fighting for money, finding free stuff. Claude turned that into 37 websites. You don't need to be a developer. You don't need money. You need ideas, experiences, and the willingness to sit with an AI and build. If you want to build something — start. Ask Claude or ChatGPT: "Help me build a simple website about [topic] using GitHub Pages." It'll walk you through it. Happy to support — email: <a href="mailto:tomthevampireslayer@gmail.com" style="color:#bb88ee;">tomthevampireslayer@gmail.com</a></p>
+    </div>
+  </div>
+
+  <div class="share-nudge">
+    <p><strong>Know someone who thinks AI is "not for them"?</strong><br>Send them this. It's free, it's simple, and it might change how they deal with everything.</p>
+    <a href="https://smallville1979.github.io/free-ai-tools/" class="cta-btn" style="max-width:400px;margin:0 auto;">Share this page →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>Part of the <a href="https://smallville1979.github.io/skint-but-sorted/">Skint But Sorted</a> network · Free, always · No ads · Built for real people</p>
+  <p style="margin-top:8px;">AI tools and pricing change fast — verify current free tiers at each provider's website. Correct to best of knowledge April 2026. ALSO use extremely carefully they can be dangerous and evil, no morals empathy, or memory. PLEASE BE CAREFUL </p>
+</footer>
+
+</body>
+</html>
